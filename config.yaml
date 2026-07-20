@@ -1,0 +1,16 @@
+assistant:
+  multilingual: true
+activation:
+  mode: wakeword
+  wakeword_threshold: 0.05
+stt:
+  engine: whisper
+  model_size: small
+llm:
+  model: gemini-2.5-flash-lite
+  temperature: 0.6
+tts:
+  rate: 190
+safety:
+  allow_power_control: false
+  allow_file_delete: false

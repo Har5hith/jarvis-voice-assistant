@@ -1,0 +1,28 @@
+# ── Jarvis Phase 1 core dependencies ──
+google-genai>=1.0.0        # Gemini reasoning + tool-calling (the "brain")
+faster-whisper>=1.0.0      # Speech-to-text (offline ASR)
+sounddevice>=0.4.6         # Microphone capture
+numpy>=1.24                # Audio buffers / VAD math
+pyttsx3>=2.90              # Text-to-speech (Windows SAPI, zero-setup)
+PyYAML>=6.0                # config.yaml loader
+python-dotenv>=1.0.0       # loads GEMINI_API_KEY from .env
+
+# ── Wake word: say "Jarvis" (activation.mode: wakeword) ──
+openwakeword>=0.6.0        # "Jarvis" wake-word detection
+onnxruntime>=1.16          # inference backend for openwakeword
+
+# ── GPU speech-to-text (NVIDIA): CUDA runtime libs for faster-whisper ──
+# Needed only when stt.device = cuda. ~1GB download; the code auto-adds these
+# DLLs to the search path at runtime.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+nvidia-cuda-runtime-cu12
+
+# ── Web dashboard (optional): python -m jarvis.web -> http://127.0.0.1:8765 ──
+fastapi>=0.110.0           # dashboard API + WebSocket
+uvicorn>=0.29.0            # ASGI server for the dashboard
+ruamel.yaml>=0.18         # preserves config.yaml comments when the dashboard saves
+                          #   (falls back to a clean PyYAML rewrite if unavailable)
+
+# ── Optional: screen recording needs ffmpeg on your PATH (external install) ──
+# WhatsApp / email use built-in browser handoff — no extra packages needed.
